@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROYECTO BULD - REALISMO SUCIO - MEDIODÍA II - DANIEL REMESEIRO</title>
+    <style>
+        /* Base Reset & Configuration */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #000000;
+            line-height: 1.5;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .master-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #ffffff;
+        }
+
+        /* --- ENCABEZADO PROYECTO BULD --- */
+        .project-header {
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 30px;
+        }
+
+        .project-title {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-weight: 800;
+            font-size: 24px;
+            letter-spacing: 2px;
+            margin: 0 0 5px 0;
+            color: #000000;
+        }
+
+        .project-subtitle {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            color: #000000; 
+            letter-spacing: 1px;
+            margin: 0 0 20px 0;
+        }
+
+        /* --- ESTRUCTURA DEL POEMA (PÁGINA 1) --- */
+        .poem-page-block {
+            page-break-after: always;
+            break-after: page;
+        }
+
+        .poem-container {
+            width: 100%;
+            margin: 20px 0 40px 0;
+            padding: 40px;
+            background-color: #ffffff;
+            border-left: 3px solid #000000;
+        }
+
+        .poem-title {
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #000000;
+            padding-bottom: 8px;
+        }
+
+        .poem-subtitle {
+            font-size: 13px;
+            font-style: italic;
+            font-weight: 500;
+            margin-top: -18px;
+            margin-bottom: 25px;
+            color: #333333;
+        }
+
+        .poem-body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.9;
+            color: #000000;
+        }
+
+        .poem-body .verse-group {
+            margin-bottom: 20px;
+        }
+
+        /* --- SEGUNDA PÁGINA (IMAGEN + NOTA CURATORIAL + DATOS) --- */
+        .second-page-block {
+            page-break-before: always;
+            break-before: page;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        /* BLOQUE DE IMAGEN Y MARCA DE AGUA DENTRO DE LA FOTO */
+        .photo-page {
+            width: 100%;
+            margin-bottom: 30px;
+            background-color: #ffffff;
+        }
+
+        .photo-page-bg {
+            width: 100%;
+            background-color: #ffffff;
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .photo-wrapper {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            line-height: 0;
+        }
+
+        .photo-wrapper img {
+            width: auto;
+            max-width: 100%;
+            height: auto;
+            max-height: 65vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .watermark {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 10px;
+            font-family: Arial, sans-serif;
+            letter-spacing: 1px;
+            line-height: 1;
+            pointer-events: none;
+            z-index: 25;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .photo-details-block {
+            width: 100%;
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5px 8px 5px;
+            border-bottom: 2px solid #000000;
+        }
+
+        .photo-details-left-spacer {
+            width: 32px; 
+        }
+
+        .photo-title-center {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #000000;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .zoom-icon-btn {
+            background-color: #000000;
+            width: 32px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+
+        .zoom-icon-btn svg {
+            width: 14px;
+            height: 14px;
+            fill: none;
+            stroke: #ffffff;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* NOTA CURATORIAL */
+        .text-page-section {
+            margin-top: 25px;
+        }
+
+        .text-block-group {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #000000;
+            padding-bottom: 5px;
+            color: #000000;
+        }
+
+        .philosophy-text {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: #000000;
+            line-height: 1.6;
+            text-align: justify;
+            margin: 0;
+        }
+
+        /* PIE MAESTRO BULD */
+        .contact-section {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 2px solid #000000;
+        }
+
+        .unified-footer-box {
+            text-align: center;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            color: #000000;
+            line-height: 1.6;
+            letter-spacing: 0.5px;
+        }
+
+        .unified-footer-box a {
+            color: #000000;
+            text-decoration: none;
+        }
+
+        /* BOTÓN WEB ACCIONES */
+        .web-actions-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .btn-pdf {
+            background-color: #000000;
+            color: #ffffff;
+            border: none;
+            padding: 12px 28px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.98);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-content-wrapper {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .lightbox-img-container {
+            position: relative;
+            max-width: 95vw;
+            max-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 85vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: #000000;
+            font-size: 45px;
+            font-weight: 100;
+            cursor: pointer;
+            line-height: 1;
+            z-index: 10000;
+        }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: 30px; 
+            color: #000000;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+            text-align: center;
+            width: 100%;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        /* ADAPTACIÓN RESPONSIVA */
+        @media screen and (max-width: 768px) {
+            .master-container {
+                padding: 10px;
+            }
+
+            .project-title {
+                font-size: 20px;
+            }
+
+            .project-subtitle {
+                font-size: 13px;
+            }
+
+            .poem-container {
+                padding: 20px;
+                margin: 10px 0 30px 0;
+            }
+
+            .photo-wrapper img {
+                max-height: 50vh;
+            }
+
+            .philosophy-text {
+                text-align: left;
+            }
+
+            .unified-footer-box {
+                font-size: 10px;
+            }
+        }
+
+        /* AJUSTES PARA IMPRESIÓN */
+        @media print {
+            @page {
+                size: A4;
+                margin: 15mm 15mm 20mm 15mm;
+                @bottom-right {
+                    content: "Página " counter(page) " de " counter(pages);
+                    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                    font-size: 9px;
+                    font-weight: 700;
+                    color: #000000;
+                }
+            }
+            
+            body { 
+                background-color: #ffffff !important; 
+            }
+            
+            .web-actions-container, .lightbox, .zoom-icon-btn, .photo-details-left-spacer { 
+                display: none !important; 
+            }
+
+            .poem-container {
+                border-left: 2px solid #000000 !important;
+            }
+
+            .second-page-block {
+                page-break-before: always !important;
+                page-break-inside: avoid !important;
+            }
+
+            .photo-wrapper img {
+                max-height: 55vh !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="master-container">
+        
+        <!-- PÁGINA 1: POEMA -->
+        <div class="poem-page-block">
+            <header class="project-header">
+                <h1 class="project-title">PROYECTO BULD</h1>
+                <div class="project-subtitle">REALISMO SUCIO</div>
+            </header>
+
+            <div class="poem-container">
+                <div class="poem-title">POEMA I · MEDIODÍA II</div>
+                <div class="poem-subtitle">(o las ruinas de la mañana)</div>
+                
+                <div class="poem-body">
+                    <div class="verse-group">
+                        Tendría que detener la prisa de esta cabeza.
+                    </div>
+                    <div class="verse-group">
+                        Paseo lentamente por la orilla<br>
+                        hasta alcanzar la roca del fondo,<br>
+                        mientras la nube sigue allí, suspendida en la nada,<br>
+                        ofreciéndome un horizonte razonable para seguir andando.
+                    </div>
+                    <div class="verse-group">
+                        Soplo despacio —acaso un gesto inútil— en su dirección.
+                    </div>
+                    <div class="verse-group">
+                        Y en este aire cargado de sal que respiro,<br>
+                        con el peso de la madurez y del tiempo que pasa,<br>
+                        descubro que la mañana ha dejado de pertenecerme<br>
+                        para convertirse, casi sin que me dé cuenta,<br>
+                        en la luz irreversible del mediodía.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA 2: IMAGEN + NOTA CURATORIAL + DATOS PERSONALES -->
+        <div class="second-page-block">
+            <!-- Muestra de Imagen -->
+            <div class="photo-page">
+                <div class="photo-page-bg">
+                    <div class="photo-container">
+                        <div class="photo-wrapper" onclick="openLightbox()">
+                            <img id="main-img" src="image1.jpg" alt="PROYECTO BULD - REALISMO SUCIO - POEMA I MEDIODÍA II">
+                            <div class="watermark">© Daniel Remeseiro</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="photo-details-block">
+                    <div class="photo-details-left-spacer"></div>
+                    <div class="photo-title-center" id="main-img-title">PROYECTO BULD - REALISMO SUCIO - POEMA I MEDIODÍA II</div>
+                    <div class="zoom-icon-btn" onclick="openLightbox()">
+                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nota Curatorial Estilo Jaime Gil de Biedma -->
+            <div class="text-page-section">
+                <div class="text-block-group">
+                    <div class="section-title">Nota Curatorial</div>
+                    <p class="philosophy-text">
+                    Hay en el curso del verano una hora inexorable en que la juventud se descubre definitivamente lejana, no por el peso del cansancio, sino por una repentina exigencia de lucidez. Pasear por la arena hacia la roca lejana es el refugio aristocrático que se inventa el burgués para medir su desencanto, un ritual diminuto donde la prisa de la mente intenta mitigarse frente a la simulación del mar. Soplar hacia una nube suspendida es un ademán infantil y conscientemente inútil, la perfecta puesta en escena de la melancolía. Nos acostumbramos a respirar este aire cargado de sal creyendo que aún habitamos la promesa limpia de la mañana, hasta que la luz cenital cae sobre la playa con una crueldad sin sombras. Es entonces cuando comprendemos, con la elegancia contenida de quien acepta lo inevitable, que el tiempo ha cumplido su trabajo en silencio y nos ha dejado a solas en la luz irreversible del mediodía.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Pie Maestro Oficial con Datos Personales -->
+            <footer class="contact-section">
+                <div class="unified-footer-box">
+                    <a href="mailto:dremeseiro@gmail.com">dremeseiro@gmail.com</a> | 
+                    <a href="https://wa.me/" target="_blank">WhatsApp</a> | 
+                    <a href="https://www.danielremeseiro.es" target="_blank">www.danielremeseiro.es</a><br>
+                    © Daniel Remeseiro · PROYECTO BULD · REALISMO SUCIO · POEMA I MEDIODÍA II<br>
+                    A Coruña · Agosto 2026
+                </div>
+            </footer>
+        </div>
+
+        <!-- Botón para Guardar en PDF -->
+        <div class="web-actions-container">
+            <button class="btn-pdf" onclick="window.print()">Guardar PDF</button>
+        </div>
+
+    </div>
+
+    <!-- Visor Lightbox Interactivo -->
+    <div id="lightbox" class="lightbox" onclick="closeLightboxOnBg(event)">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <div class="lightbox-content-wrapper">
+            <div class="lightbox-img-container">
+                <img id="lightbox-img" class="lightbox-img" src="" alt="">
+            </div>
+            <div id="lightbox-caption" class="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <script>
+        function openLightbox() {
+            const img = document.getElementById('main-img');
+            const title = document.getElementById('main-img-title');
+            document.getElementById('lightbox-img').src = img.src;
+            document.getElementById('lightbox-caption').innerText = title.innerText;
+            document.getElementById('lightbox').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeLightboxOnBg(event) {
+            if (event.target.id === 'lightbox' || event.target.classList.contains('lightbox-content-wrapper')) {
+                closeLightbox();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+</body>
+</html>
